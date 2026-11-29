@@ -1,10 +1,14 @@
 import { useState } from 'react'
-import { useFlags } from '@flagsmith/flagsmith/react'
+import { useFlags, useFlagsmith } from '@flagsmith/flagsmith/react'
 import { PricingCard } from './components/PricingCard'
 import { SignupModal } from './components/SignupModal'
 
+const PRO_PLAN_NAME = 'Pro'
+const SIGNUP_STARTED_EVENT = 'signup_started'
+
 export function App() {
   const flags = useFlags(['show_annual_toggle'])
+  const flagsmith = useFlagsmith()
   const [annual, setAnnual] = useState(false)
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null)
 
@@ -12,6 +16,12 @@ export function App() {
 
   function handleStartSignup(planName: string) {
     setSelectedPlan(planName)
+  }
+
+  function handleSignupStarted(planName: string) {
+    if (planName === PRO_PLAN_NAME) {
+      flagsmith.trackEvent(SIGNUP_STARTED_EVENT)
+    }
   }
 
   return (
@@ -51,11 +61,11 @@ export function App() {
           onStartSignup={handleStartSignup}
         />
         <PricingCard
-          name="Pro"
+          name={PRO_PLAN_NAME}
           price={annual ? '$39/mo' : '$49/mo'}
           description="For product teams shipping experiments."
           features={['Unlimited environments', '1M requests / month', 'Experimentation & guardrails']}
-          ctaLabel="Start free"
+          ctaLabel="Start 14-day free trial"
           highlighted
           onStartSignup={handleStartSignup}
         />
@@ -69,7 +79,11 @@ export function App() {
         />
       </section>
 
-      <SignupModal planName={selectedPlan} onClose={() => setSelectedPlan(null)} />
+      <SignupModal
+        planName={selectedPlan}
+        onClose={() => setSelectedPlan(null)}
+        onSignupStarted={handleSignupStarted}
+      />
     </main>
   )
 }

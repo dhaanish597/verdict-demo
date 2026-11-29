@@ -3,15 +3,26 @@ import { useState } from 'react'
 interface SignupModalProps {
   planName: string | null
   onClose: () => void
+  onSignupStarted?: (planName: string) => void
   onCheckoutError?: () => void
 }
 
-export function SignupModal({ planName, onClose, onCheckoutError }: SignupModalProps) {
+export function SignupModal({
+  planName,
+  onClose,
+  onSignupStarted,
+  onCheckoutError,
+}: SignupModalProps) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
 
   if (!planName) {
     return null
+  }
+
+  function handleContinue(plan: string) {
+    setSubmitted(true)
+    onSignupStarted?.(plan)
   }
 
   function handleSimulateError() {
@@ -43,7 +54,7 @@ export function SignupModal({ planName, onClose, onCheckoutError }: SignupModalP
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => setSubmitted(true)}
+            onClick={() => handleContinue(planName)}
             className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400"
           >
             Continue
