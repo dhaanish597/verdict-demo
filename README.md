@@ -1,6 +1,6 @@
 # verdict-demo
 
-Companion example application for [Verdict](TODO(Public GitHub URL for Verdict repo)), a Flagsmith Experiment Lifecycle Agent Skill.
+Companion example application for [Verdict](https://github.com/dhaanish597/Verdict), a Flagsmith Experiment Lifecycle Agent Skill.
 
 ## What this app is
 
