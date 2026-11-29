@@ -1,0 +1,20 @@
+{
+  "action": "experiment_created",
+  "data": {
+    "experiment": {
+      "created_at": "2026-11-29T08:26:39.168004Z",
+      "ended_at": null,
+      "feature": 11,
+      "hypothesis": "Changing the Pro card button from 'Start free' to 'Start 14-day free trial' raises signup_started by at least 15%.",
+      "id": 10,
+      "name": "pricing_cta_demo experiment",
+      "rollout_decision": null,
+      "rollout_variant": null,
+      "started_at": null,
+      "status": "created",
+      "updated_at": "2026-11-29T08:26:39.174205Z"
+    }
+  },
+  "flag": "pricing_cta_demo",
+  "time": "20261129T082639Z"
+}
