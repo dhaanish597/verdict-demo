@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-11-29T08:02:06.839804Z",
+  "excluded": 0,
+  "exposures": {
+    "control": 641,
+    "trial_14d": 659
+  },
+  "guardrails": "ok",
+  "health": "ok",
+  "id": "20261129T080229Z",
+  "next": "approve ship",
+  "sample": "ok",
+  "smallest_arm": 641,
+  "source": "SIMULATED(seed=42)",
+  "srm_p": 0.6176172379855392,
+  "stats": {
+    "chance_to_win": 0.9940000569327014,
+    "ci_high": 0.6498240248988278,
+    "ci_low": 0.08023552547670904,
+    "lift": 0.36502977518776847
+  },
+  "target": 600,
+  "timestamp_epoch": 1795939349.087044,
+  "variant": "trial_14d",
+  "verdict": "SHIP"
+}

@@ -1,0 +1,22 @@
+{
+  "aa": false,
+  "arm_counts": {
+    "control": 641,
+    "trial_14d": 659
+  },
+  "conversions": {
+    "control": 119,
+    "trial_14d": 167
+  },
+  "drop_exposures": {},
+  "dropped": {},
+  "events_sent": 286,
+  "identities": 1300,
+  "rates": {
+    "control": 0.2,
+    "trial_14d": 0.26
+  },
+  "run": "pricing_cta_v4",
+  "seed": 42,
+  "source": "SIMULATED"
+}

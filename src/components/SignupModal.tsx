@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useFlagsmith } from '@flagsmith/flagsmith/react'
 
 interface SignupModalProps {
   planName: string | null
@@ -7,11 +8,19 @@ interface SignupModalProps {
 }
 
 export function SignupModal({ planName, onClose, onCheckoutError }: SignupModalProps) {
+  const flagsmith = useFlagsmith()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
 
   if (!planName) {
     return null
+  }
+
+  function handleContinue() {
+    if (planName === 'Pro') {
+      flagsmith.trackEvent('signup_started')
+    }
+    setSubmitted(true)
   }
 
   function handleSimulateError() {
@@ -43,7 +52,7 @@ export function SignupModal({ planName, onClose, onCheckoutError }: SignupModalP
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => setSubmitted(true)}
+            onClick={handleContinue}
             className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400"
           >
             Continue
