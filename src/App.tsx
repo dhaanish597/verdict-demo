@@ -55,7 +55,7 @@ export function App() {
           price={annual ? '$39/mo' : '$49/mo'}
           description="For product teams shipping experiments."
           features={['Unlimited environments', '1M requests / month', 'Experimentation & guardrails']}
-          ctaLabel="Start free"
+          ctaLabel="Start 14-day free trial"
           highlighted
           onStartSignup={handleStartSignup}
         />

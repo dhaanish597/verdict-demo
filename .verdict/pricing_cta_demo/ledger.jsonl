@@ -1,0 +1,8 @@
+{"argv": ["feature", "create", "pricing_cta_demo", "--value", "control", "--enabled"], "ids": {"feature": 11}, "phase": "provision", "status": "ok", "time": "2026-11-29T08:26:38Z"}
+{"argv": ["feature", "variant", "add", "pricing_cta_demo", "--value", "trial_14d", "--key", "trial_14d", "--weight", "0"], "ids": {"variant_key": "trial_14d"}, "phase": "provision", "status": "ok", "time": "2026-11-29T08:26:38Z"}
+{"argv": ["api", "api/v1/environments/[REDACTED]/experiments/", "-X", "POST", "--input", "-"], "ids": {"experiment": 10}, "phase": "provision", "status": "ok", "time": "2026-11-29T08:26:39Z"}
+{"argv": ["flag", "update", "pricing_cta_demo", "--weight", "trial_14d=50", "--yes"], "ids": {"variant_key": "trial_14d", "weight": 50}, "phase": "launch", "status": "ok", "time": "2026-11-29T08:28:17Z"}
+{"argv": ["api", "api/v1/environments/[REDACTED]/experiments/10/start/", "-X", "POST"], "ids": {"experiment": 10}, "phase": "launch", "status": "ok", "time": "2026-11-29T08:28:18Z"}
+{"argv": ["api", "api/v1/environments/[REDACTED]/experiments/10/exposures/refresh/", "-X", "POST"], "ids": {"experiment": 10}, "phase": "readout", "status": "ok", "time": "2026-11-29T08:32:44Z"}
+{"argv": ["api", "api/v1/environments/[REDACTED]/experiments/10/results/refresh/", "-X", "POST"], "ids": {"experiment": 10}, "phase": "readout", "status": "ok", "time": "2026-11-29T08:32:44Z"}
+{"argv": ["api", "api/v1/environments/[REDACTED]/experiments/10/complete/", "-X", "POST", "--input", "-"], "ids": {"decision": "trial_14d", "experiment": 10}, "phase": "ship", "status": "ok", "time": "2026-11-29T08:36:49Z"}

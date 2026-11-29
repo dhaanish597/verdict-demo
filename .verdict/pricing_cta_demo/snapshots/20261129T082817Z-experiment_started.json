@@ -1,0 +1,14 @@
+{
+  "action": "experiment_started",
+  "data": {
+    "experiment": {
+      "id": 10
+    },
+    "split": {
+      "control": 50,
+      "trial_14d": 50
+    }
+  },
+  "flag": "pricing_cta_demo",
+  "time": "20261129T082817Z"
+}
