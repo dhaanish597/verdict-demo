@@ -1,0 +1,11 @@
+{
+  "action": "experiment_completed",
+  "data": {
+    "decision": "trial_14d",
+    "experiment": {
+      "id": 5
+    }
+  },
+  "flag": "pricing_cta_v4",
+  "time": "20261129T080229Z"
+}

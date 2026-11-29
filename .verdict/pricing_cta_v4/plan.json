@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "flag": "pricing_cta_v4",
+  "environment": "Development",
+  "hypothesis": "Changing the Pro card button from 'Start free' to 'Start 14-day free trial' increases signup_started.",
+  "variations": [
+    {"key": "control", "value": "control", "description": "Current copy: Start free"},
+    {"key": "trial_14d", "value": "trial_14d", "description": "Start 14-day free trial"}
+  ],
+  "split": {"control": 50, "trial_14d": 50},
+  "rollout_percentage": 100,
+  "goal_metric": {
+    "name": "Signup started",
+    "event": "signup_started",
+    "aggregation": "occurrence",
+    "direction": "up",
+    "expected_direction": "increase"
+  },
+  "guardrails": [],
+  "min_identities_per_arm": 600,
+  "code_locations": {
+    "exposure": "src/App.tsx",
+    "conversion": "src/components/SignupModal.tsx"
+  },
+  "identity_source": "visitor id persisted in localStorage (src/lib/visitor.ts)"
+}

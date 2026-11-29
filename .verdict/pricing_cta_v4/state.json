@@ -1,0 +1,23 @@
+{
+  "decision": "variant:trial_14d",
+  "environment": "Development",
+  "flag": "pricing_cta_v4",
+  "ids": {
+    "environment_name": "Development",
+    "experiment": 5,
+    "feature": 6,
+    "goal_metric": 1,
+    "guardrails": [],
+    "variants": {
+      "trial_14d": 5
+    }
+  },
+  "last_readout": "20261129T080229Z",
+  "last_refresh_epoch": 1795939326.467629,
+  "last_variant": "trial_14d",
+  "last_verdict": "SHIP",
+  "lint_passed": true,
+  "plan_sha": "a990a4663a5a0e8ca3930c4761f31b2e3bba5653d1cb4761175d6d717f455f2a",
+  "state": "cleaned",
+  "updated_at": "2026-11-29T08:02:52Z"
+}

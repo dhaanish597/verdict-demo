@@ -1,0 +1,14 @@
+{
+  "action": "feature_created",
+  "data": {
+    "feature": {
+      "default_value": "control",
+      "enabled": true,
+      "id": 6,
+      "name": "pricing_cta_v4",
+      "type": "standard"
+    }
+  },
+  "flag": "pricing_cta_v4",
+  "time": "20261129T075602Z"
+}
